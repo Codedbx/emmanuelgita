@@ -1,0 +1,49 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Source resumes — private working documents, not part of the deployed site.
+# public/emmanuel-gita-resume.pdf is the published one.
+docs/
+
+# Local scratch
+.shots/
+*.tmp
+
+# AI / assistant tooling
+.claude/
+CLAUDE.md
+.cursor/
+.cursorrules
+.aider*
+.mcp.json
+.windsurfrules
+.github/copilot-instructions.md
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

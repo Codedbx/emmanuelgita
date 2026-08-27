@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * Dark, data-forward palette. The site commits to a single dark ground
+   * throughout rather than alternating light/dark sections — tonal separation
+   * between sections comes from --surface / --section-alt, not from inverting.
+   *
+   * One accent (amber) carries all emphasis. Nothing else is chromatic, so a
+   * number or a link in accent always means "look here".
+   */
+  :root {
+    --background: 224 45% 6%;
+    --foreground: 210 40% 98%;
+
+    /* Raised surfaces: cards sit just above the ground, never far above it. */
+    --card: 223 40% 9%;
+    --card-foreground: 210 40% 98%;
+    --surface-2: 222 34% 12%;
+
+    --popover: 223 40% 9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 224 45% 6%;
+
+    --accent: 43 96% 56%;
+    --accent-foreground: 224 45% 8%;
+
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 30% 13%;
+    --muted-foreground: 218 14% 62%;
+    /* Third-level text: metadata, timestamps, footnotes. */
+    --dim: 218 12% 44%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Hairline by default; --border-strong only where a card must read as a box. */
+    --border: 220 24% 15%;
+    --border-strong: 220 20% 23%;
+    --input: 220 24% 15%;
+    --ring: 43 96% 56%;
+
+    --radius: 0.625rem;
+
+    --hero-bg: 224 45% 6%;
+    --hero-foreground: 210 40% 98%;
+    --hero-muted: 218 14% 62%;
+
+    --section-alt: 223 42% 7.5%;
+
+    --skill-backend: 43 96% 56%;
+    --skill-frontend: 199 89% 60%;
+    --skill-database: 152 60% 48%;
+    --skill-tools: 262 70% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Fixed nav is 68px; keep anchor targets clear of it. */
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.28);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 py-20 lg:py-28;
+  }
+
+  /* Small uppercase mono label. Used for every section eyebrow and for
+     metadata (dates, employers) so structure is legible at a glance. */
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent;
+  }
+
+  .eyebrow-dim {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-dim;
+  }
+
+  /* Display figure — the whole point of the data-forward direction. Metrics
+     are set large and tabular so columns of them line up. */
+  .stat-figure {
+    @apply font-bold text-accent tracking-tight;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+    line-height: 1;
+  }
+
+  .stat-label {
+    @apply text-dim text-[13px] mt-1.5 leading-snug;
+  }
+
+  .section-title {
+    @apply font-bold tracking-tight text-foreground;
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+    line-height: 1.08;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-amber-300;
+  }
+
+  /* Hairline card. Deliberately flat — separation comes from the 1px border
+     and a barely-raised surface, not from shadow. */
+  .card-flat {
+    @apply bg-card border border-border rounded-xl;
+  }
+
+  /* Horizontal hairline that fades out, used to separate stacked entries
+     without drawing a hard box around each one. */
+  .rule-fade {
+    @apply h-px w-full;
+    background: linear-gradient(
+      to right,
+      hsl(var(--border-strong)),
+      hsl(var(--border)) 45%,
+      transparent
+    );
+  }
+}
+
+@layer utilities {
+  .text-dim {
+    color: hsl(var(--dim));
+  }
+
+  .bg-surface-2 {
+    background-color: hsl(var(--surface-2));
+  }
+
+  .border-strong {
+    border-color: hsl(var(--border-strong));
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Faint dot field. Replaces the old grid pattern — reads as texture at
+     normal viewing distance rather than as a visible grid. */
+  .dot-field {
+    background-image: radial-gradient(
+      hsl(var(--foreground) / 0.055) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+}
